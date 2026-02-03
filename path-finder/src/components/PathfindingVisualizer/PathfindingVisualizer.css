@@ -1,0 +1,322 @@
+.visualizer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-width: 100vw;
+  background-color: black;
+  color: #e0e0e0;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  padding: 0 20px 20px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.main-title {
+  margin: 0 0 20px 0;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.main-content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: 1600px;
+}
+
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #000000;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  min-width: 220px;
+  max-width: 280px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  background: #111;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #666;
+}
+
+.status-dot.ready { background-color: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.status-dot.running { background-color: #fbbf24; animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.control-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-section h3 {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  border-bottom: 1px solid #444;
+  padding-bottom: 6px;
+}
+
+.control-section.actions {
+  gap: 8px;
+}
+
+.algorithm-select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #111;
+  color: white;
+  border: 1px solid #333;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  width: 100%;
+}
+
+.algorithm-select:focus {
+  border-color: #667eea;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  background: #111;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  user-select: none;
+}
+
+.btn {
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(118, 75, 162, 0.4);
+}
+
+.btn-test {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-test:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #444;
+  color: #e0e0e0;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: #222;
+  border-color: #555;
+}
+
+.legend-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.grid-size-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #111;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.grid-size-selector label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+.size-input {
+  width: 55px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #000;
+  color: white;
+  border: 1px solid #444;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.size-input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.size-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pattern-select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #111;
+  color: white;
+  border: 1px solid #333;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  min-width: 160px;
+}
+
+.pattern-select:focus {
+  border-color: #667eea;
+}
+
+.pattern-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.legend {
+  display: flex;
+  gap: 24px;
+  font-size: 0.9rem;
+  color: #bbb;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: #000000;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.node-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  border: 1px solid #444;
+}
+
+.node-start-icon { background-color: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.node-target-icon { background-color: #f87171; box-shadow: 0 0 8px #f87171; }
+.node-wall-icon { background-color: #4b5563; }
+.node-visited-icon { background-color: rgba(34, 211, 238, 0.8); }
+.node-path-icon { background-color: #fbbf24; }
+
+.grid-wrapper {
+  background: #000000;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stats-panel {
+  background: #111;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.stats-panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  border-bottom: 1px solid #444;
+  padding-bottom: 6px;
+}
+
+.stats-panel p {
+  margin: 6px 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.grid {
+  display: inline-flex;
+  flex-direction: column;
+  background-color: #000000;
+  border: 1px solid #333;
+}
+
+.row {
+  display: flex;
+}
