@@ -46,7 +46,7 @@ Content-Type: application/json
 
 ---
 
-## Response (Réponse)
+## Response 
 
 **Succès (HTTP 200) :**
 
@@ -96,12 +96,7 @@ Content-Type: application/json
 
 2. **Coordonnées :** Les coordonnées sont en `[row, col]` (0-indexed)
 
-3. **CORS :** Le backend doit autoriser les requêtes depuis `http://localhost:5173` (Vite dev server) avec les headers :
-   ```
-   Access-Control-Allow-Origin: *
-   Access-Control-Allow-Methods: POST, OPTIONS
-   Access-Control-Allow-Headers: Content-Type
-   ```
+3. **CORS :** Le backend doit autoriser les requêtes depuis `http://localhost:5173` 
 
 4. **Ordre des `visited` :** L'ordre est important car le frontend anime les nœuds visités séquentiellement (10ms entre chaque)
 
@@ -109,7 +104,7 @@ Content-Type: application/json
 
 ---
 
-## Algorithmes Suggérés à Implémenter
+## Algorithmes 
 
 | Valeur | Algorithme |
 |--------|------------|

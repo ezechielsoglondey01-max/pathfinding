@@ -297,74 +297,33 @@ const PathfindingVisualizer = () => {
       });
 
       if (!response.ok) {
-        throw new Error('Pathfinding failed');
+        throw new Error(`Server error: ${response.status}`);
       }
 
       const data = await response.json();
       
       if (data.visited && data.path) {
         animateResults(data.visited, data.path, data.computationTime || 0);
+      } else if (data.error) {
+        alert('No path found: ' + data.error);
+        setIsRunning(false);
       } else {
+        alert('No path exists! The start and end are completely blocked.');
         setIsRunning(false);
       }
     } catch (error) {
       console.error('Error:', error);
-      alert('Failed to find path. Backend might be offline.');
+      
+      if (error.message.includes('Failed to fetch')) {
+        alert('Backend is offline. Make sure the server is running on http://localhost:8080');
+      } else {
+        alert('Error: ' + error.message);
+      }
       setIsRunning(false);
     }
   };
 
-  const testWithMockData = async () => {
-    if (isRunning) return;
-    
-    setIsRunning(true);
-    clearPath();
 
-    const mockVisited = [];
-    const mockPath = [];
-    
-    const startR = startNode.row;
-    const startC = startNode.col;
-    const endR = endNode.row;
-    const endC = endNode.col;
-    
-    // Simulate BFS-like exploration
-    for (let radius = 1; radius <= Math.max(rows, cols); radius++) {
-      for (let dr = -radius; dr <= radius; dr++) {
-        for (let dc = -radius; dc <= radius; dc++) {
-          if (Math.abs(dr) === radius || Math.abs(dc) === radius) {
-            const r = startR + dr;
-            const c = startC + dc;
-            if (r >= 0 && r < rows && c >= 0 && c < cols) {
-              if (!grid[r][c].isWall && !grid[r][c].isStart && !grid[r][c].isEnd) {
-                mockVisited.push([r, c]);
-              }
-            }
-          }
-        }
-      }
-      if (Math.abs(endR - startR) <= radius && Math.abs(endC - startC) <= radius) {
-        break;
-      }
-    }
-
-    // Generate path from start to end
-    let currentR = startR;
-    let currentC = startC;
-    
-    while (currentR !== endR || currentC !== endC) {
-      if (currentC < endC) currentC++;
-      else if (currentC > endC) currentC--;
-      else if (currentR < endR) currentR++;
-      else if (currentR > endR) currentR--;
-      
-      if (currentR !== endR || currentC !== endC) {
-        mockPath.push([currentR, currentC]);
-      }
-    }
-
-    animateResults(mockVisited, mockPath);
-  };
 
   return (
     <div className="visualizer-container" onMouseUp={() => setMouseAction(null)}>
@@ -483,9 +442,6 @@ const PathfindingVisualizer = () => {
             <h3>Actions</h3>
             <button onClick={visualizePathfinding} disabled={isRunning} className="btn btn-primary">
               ▶ Visualize
-            </button>
-            <button onClick={testWithMockData} disabled={isRunning} className="btn btn-test">
-              🧪 Test Mock
             </button>
             <button onClick={clearPath} disabled={isRunning} className="btn btn-outline">
               Clear Path

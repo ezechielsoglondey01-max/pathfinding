@@ -1,4 +1,4 @@
-# 🔌 API Backend - Pathfinding
+#  API Backend - Pathfinding
 
 ## Endpoint Principal
 
@@ -10,7 +10,7 @@ POST /pathfinding
 
 ---
 
-## Request (Requête)
+## Request 
 
 **Headers :**
 ```
@@ -46,7 +46,7 @@ Content-Type: application/json
 
 ---
 
-## Response (Réponse)
+## Response 
 
 **Succès (HTTP 200) :**
 
@@ -94,18 +94,11 @@ Content-Type: application/json
 
 1. **Dimensions de la grille :** Le frontend utilise une grille de **20 lignes × 50 colonnes** par défaut
 
-2. **Coordonnées :** Les coordonnées sont en `[row, col]` (0-indexed)
+2. **Coordonnées :** Les coordonnées sont en `[row, col]`
 
-3. **CORS :** Le backend autorise les requêtes depuis n'importe quelle origine avec les headers :
-   ```
-   Access-Control-Allow-Origin: *
-   Access-Control-Allow-Methods: POST, OPTIONS
-   Access-Control-Allow-Headers: Content-Type
-   ```
+3. **Ordre des `visited` :** L'ordre est important car le frontend anime les nœuds visités séquentiellement (10ms entre chaque)
 
-4. **Ordre des `visited` :** L'ordre est important car le frontend anime les nœuds visités séquentiellement (10ms entre chaque)
-
-5. **Le `path` ne contient PAS** les nœuds de départ et d'arrivée (ils sont déjà marqués visuellement)
+4. **Le `path` ne contient PAS** les nœuds de départ et d'arrivée (ils sont déjà marqués visuellement)
 
 ---
 

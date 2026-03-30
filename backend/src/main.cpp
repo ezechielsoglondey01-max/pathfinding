@@ -21,7 +21,6 @@ std::string getCurrentTimestamp() {
     return oss.str();
 }
 
-// Log a request with details
 void logRequest(
     const std::string& method,
     const std::string& endpoint,
@@ -40,7 +39,6 @@ void logRequest(
               << std::endl;
 }
 
-// Log a simple request (OPTIONS, etc.)
 void logSimpleRequest(
     const std::string& method,
     const std::string& endpoint,
@@ -51,9 +49,6 @@ void logSimpleRequest(
               << statusCode
               << std::endl;
 }
-
-// Simple JSON parsing and generation
-// For production, consider using a proper JSON library like nlohmann/json
 
 std::string escapeJson(const std::string& str) {
     std::ostringstream o;
@@ -100,11 +95,10 @@ std::string createResponse(const PathfindingResult& result, double computationTi
     return json.str();
 }
 
-// Simple HTTP server implementation using sockets
+// HTTP server implementation using sockets
 #ifdef _WIN32
 #include <winsock2.h>
 #include <ws2tcpip.h>
-// Link with -lws2_32 when compiling with g++
 #else
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -125,7 +119,7 @@ private:
         char buffer[4096] = {0};
         int totalBytesRead = 0;
         
-        // Read the full request (may need multiple reads)
+        // Read the full request 
         while (true) {
             int bytesRead = recv(clientSocket, buffer, sizeof(buffer) - 1, 0);
             if (bytesRead <= 0) break;
@@ -148,7 +142,7 @@ private:
                         break; // We have the full body
                     }
                 } else {
-                    break; // No Content-Length, assume request is complete
+                    break; // No Content-Length
                 }
             }
             
@@ -171,7 +165,7 @@ private:
             if (bodyStart != std::string::npos) {
                 std::string body = request.substr(bodyStart + 4);
                 
-                // Simple JSON parsing (for production, use a proper JSON library)
+                // Simple JSON parsing 
                 // Parse algorithm, grid, start, end, allowDiagonal
                 std::string algorithm = "A_STAR";
                 std::vector<std::vector<int>> grid;

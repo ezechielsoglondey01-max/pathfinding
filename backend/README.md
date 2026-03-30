@@ -50,14 +50,8 @@ curl -X POST http://localhost:8080/pathfinding \
   }'
 ```
 
-## Configuration
-
-See [SETUP.md](../SETUP.md) for detailed configuration and development guide.
-
 ## Performance
 
-- Optimized C++ implementation
 - Typical computation: 1-200ms depending on grid size
 - Supports grids up to 1000x1000
 
-For more information, see the main [README.md](../README.md) and [SETUP.md](../SETUP.md).

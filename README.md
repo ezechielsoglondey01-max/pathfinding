@@ -1,219 +1,207 @@
 # PathFinding Visualizer
 
-A full-stack pathfinding algorithm visualizer featuring interactive grid-based visualization with multiple algorithm implementations.
+Un outil éducatif complet pour visualiser les algorithmes de recherche de chemin. Explorez en temps réel comment les algorithmes comme A*, Dijkstra, BFS, DFS et Greedy trouvent le chemin optimal sur une grille interactive.
 
-## Overview
+##  Démarrage rapide (5 minutes)
 
-PathFinding Visualizer is an educational tool that demonstrates how different pathfinding algorithms work. Watch in real-time as algorithms like A*, Dijkstra, BFS, DFS, and Greedy explore a grid to find the optimal path from start to destination.
+### 🐳 Avec Docker
 
-### Key Features
+```bash
+# 1. Cloner le repository
+git clone https://github.com/yourusername/pathfinding-visualizer.git
+cd pathfinding-visualizer
 
-- **Multiple Algorithms**: A* Search, Dijkstra's Algorithm, Breadth-First Search (BFS), Depth-First Search (DFS), Greedy Best-First Search
-- **Interactive Grid**: Click to set start point, end point, and draw walls
-- **Real-time Visualization**: See the algorithm's exploration process and the final path
-- **Diagonal Movement**: Toggle diagonal movement support
-- **Performance Metrics**: View computation time for each algorithm
-- **Responsive Design**: Works seamlessly on different screen sizes
+# 2. Démarrer tous les services avec Docker Compose
+docker-compose up -d --build
 
-## Technology Stack
+# 3. Ouvrir dans le navigateur
+# Frontend : http://localhost:5173
+# Backend API : http://localhost:8080
+```
+
+**C'est tout !** .
+
+**Commandes utiles** :
+```bash
+docker-compose logs -f         # Voir les logs
+docker-compose ps              # Vérifier l'état
+docker-compose down            # Arrêter les services
+```
+---
+
+###  Sans Docker (Installation locale)
+
+Vous préférez l'installation classique ?
+
+#### Étape 1 : Cloner le repository
+
+```bash
+git clone https://github.com/yourusername/pathfinding-visualizer.git
+cd pathfinding-visualizer
+```
+
+#### Étape 2 : Démarrer le backend
+
+**Windows** :
+```bash
+cd backend\src
+build.bat
+pathfinding.exe
+```
+
+**Linux/Mac** :
+```bash
+cd backend/src
+make
+./pathfinding
+```
+
+Vous devez voir : `[TIMESTAMP] Starting server on port 8080...`
+
+Laissez ce terminal ouvert.
+
+#### Étape 3 : Démarrer le frontend
+
+Ouvrez un **nouveau terminal** et exécutez :
+
+```bash
+cd path-finder
+npm install
+npm run dev
+```
+
+#### Étape 4 : Ouvrir dans le navigateur
+
+Naviguez vers **http://localhost:5173/**
+
+ Vous êtes prêt à visualiser les algorithmes de pathfinding !
+
+## Vue d'ensemble
+
+PathFinding Visualizer est une application full-stack qui démontre le fonctionnement des différents algorithmes de pathfinding. Trois terminals actifs : regardez l'algorithme explorer les cellules en bleu, puis mettez en surbrillance le chemin final en jaune.
+
+### Fonctionnalités principales
+
+- **5 Algorithmes** : A*, Dijkstra, BFS, DFS, Greedy Best-First
+- **Grille interactive** : Cliquez pour placer les points de départ/arrivée et dessiner des murs
+- **Visualisation en temps réel** : Voyez l'exploration et le chemin final
+- **Mouvement diagonal** : Option activable
+- **Métriques de performance** : Temps de calcul pour chaque algorithme
+- **Design responsive** : Fonctionne sur tous les appareils
+
+##  Stack technologique
 
 ### Frontend
-- **React 19** - UI library
-- **Vite** - Build tool with HMR
-- **JavaScript/JSX** - Application logic and components
-- **CSS** - Styling
+- **React 19** - Bibliothèque UI
+- **Vite** - Build tool avec HMR
+- **JavaScript/JSX** - Logique et composants
+- **CSS** - Styles
 
 ### Backend
-- **C++** - High-performance pathfinding algorithms
-- **HTTP/REST API** - Communication interface
-- **CORS Enabled** - Cross-origin requests support
+- **C++** - Algorithmes haute performance
+- **HTTP/REST API** - Interface de communication
+- **CORS Enabled** - Support des requêtes cross-origin
 
-## Project Structure
+##  Structure du projet
 
 ```
 PATHFINDING/
-├── backend/                          # C++ REST API server
+├── backend/                          # Serveur API C++ REST
 │   ├── src/
-│   │   ├── main.cpp                 # HTTP server implementation
-│   │   ├── pathfinding.cpp          # Algorithm implementations
-│   │   ├── pathfinding.h            # Algorithm declarations
-│   │   ├── node.h                   # Node data structure
-│   │   ├── API.md                   # API documentation
-│   │   ├── Makefile                 # Build configuration
-│   │   └── build.bat                # Windows build script
+│   │   ├── main.cpp                 # Implémentation serveur HTTP
+│   │   ├── pathfinding.cpp          # Implémentations algorithmes
+│   │   ├── pathfinding.h            # Déclarations algorithmes
+│   │   ├── node.h                   # Structure données Node
+│   │   ├── API.md                   # Documentation API
+│   │   ├── Makefile                 # Config build (Linux/Mac)
+│   │   └── build.bat                # Script build (Windows)
 │   └── .gitignore
 │
-├── path-finder/                      # React frontend application
+├── path-finder/                      # Application frontend React
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Node/               # Grid cell component
-│   │   │   └── PathfindingVisualizer/  # Main visualizer
-│   │   ├── App.jsx                 # Root component
-│   │   ├── main.jsx                # Entry point
-│   │   └── index.css               # Global styles
-│   ├── public/                     # Static assets
-│   ├── package.json                # Dependencies
-│   ├── vite.config.js              # Vite configuration
+│   │   │   ├── Node/                # Composant cellule grille
+│   │   │   └── PathfindingVisualizer/ # Composant principal
+│   │   ├── App.jsx                  # Composant racine
+│   │   ├── main.jsx                 # Point d'entrée
+│   │   └── index.css                # Styles globaux
+│   ├── public/                      # Assets statiques
+│   ├── package.json                 # Dépendances
+│   ├── vite.config.js               # Configuration Vite
 │   └── .gitignore
 │
-├── README.md                         # This file
-├── QUICKSTART.md                     # Quick start guide
-└── SETUP.md                          # Detailed setup instructions
+├── README.md                         # Ce fichier
+└── COMMANDES.sh                      # Référence des commandes utiles
 ```
 
-## Quick Start
+## Guide d'utilisation
 
-### Prerequisites
+### Votre premier pathfinding
 
-- **Node.js** 16+ (for frontend)
-- **npm** 8+ (for frontend)
-- **C++ Compiler** (g++, clang, or MSVC for backend)
-- **CMake** or **Make** (for building C++ backend)
+1. **Dessiner les murs** : Cliquez sur les cellules de la grille
+2. **Point de départ** : Placer le marqueur vert
+3. **Point d'arrivée** : Placer le marqueur rouge
+4. **Sélectionner l'algorithme** : Choisir dans la liste déroulante
+5. **Cliquer "Find Path"** : Regarder l'exploration et le chemin résultat
+6. **Analyser** : Comparer les temps de calcul et les chemins trouvés
 
-### Installation & Running
+### Comprendre la visualisation
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/pathfinding-visualizer.git
-   cd pathfinding-visualizer
-   ```
+- 🟩 **Vert** : Point de départ
+- 🟥 **Rouge** : Point d'arrivée
+- ⬛ **Noir/Mur** : Obstacles
+- 🟦 **Bleu** : Cellules explorées
+- 🟨 **Jaune** : Chemin final trouvé
 
-2. **Setup and run the backend**
-   ```bash
-   cd backend/src
-   
-   # On Windows
-   ./build.bat
-   
-   # On Linux/Mac
-   make
-   
-   # Run the server
-   ./pathfinding  # Linux/Mac
-   # or
-   pathfinding.exe  # Windows
-   ```
+## Algorithmes supportés
 
-3. **Setup and run the frontend** (in a new terminal)
-   ```bash
-   cd path-finder
-   npm install
-   npm run dev
-   ```
+| Algorithme | Optimal | Complet | Complexité temps | Complexité espace |
+|-----------|---------|---------|------------------|-------------------|
+| **A\*** | ✓ | ✓ | O(b^d) | O(b^d) |
+| **Dijkstra** | ✓ | ✓ | O((V+E)logV) | O(V) |
+| **BFS** | ✓ | ✓ | O(V+E) | O(V) |
+| **DFS** | ✗ | ✗ | O(V+E) | O(V) |
+| **Greedy** | ✗ | ✗ | O(b^d) | O(b^d) |
 
-4. **Open in browser**
-   Navigate to `http://localhost:5173` (or the URL shown in your terminal)
+### Descriptions détaillées
 
-For more detailed instructions, see [QUICKSTART.md](QUICKSTART.md) and [SETUP.md](SETUP.md).
+- **A\*** : Utilise l'heuristique Manhattan, trouve le chemin optimal
+- **Dijkstra** : Explore toutes les distances uniformément, garantit le chemin le plus court
+- **BFS** : Explore niveau par niveau, optimal pour les grilles non pondérées
+- **DFS** : Explore en profondeur d'abord, aucune garantie d'optimalité
+- **Greedy** : Utilise seulement l'heuristique, rapide mais pas optimal
 
-## Usage
+##  API du backend
 
-1. **Draw the grid:**
-   - Click on cells to create walls
-   - Use different tools to place start (green) and end (red) points
+Le backend expose une API REST pour le calcul du pathfinding.
 
-2. **Select an algorithm:**
-   - Choose from A*, Dijkstra, BFS, DFS, or Greedy
+### Endpoint principal
 
-3. **Configure options:**
-   - Toggle diagonal movement if desired
-   - Adjust grid size
+**POST** `/pathfinding` - Calcule le pathfinding
 
-4. **Run the visualization:**
-   - Click "Find Path" button
-   - Watch as the algorithm explores cells (blue = visited)
-   - The final path is highlighted in yellow
+Documentation complète disponible dans [backend/src/API.md](backend/src/API.md).
 
-5. **Analyze results:**
-   - Review computation time
-   - Compare different algorithms
-
-## API Documentation
-
-The backend exposes a REST API for pathfinding computation. Full API documentation is available in [backend/src/API.md](backend/src/API.md).
-
-### Example Request
+### Exemple de requête
 
 ```bash
 curl -X POST http://localhost:8080/pathfinding \
   -H "Content-Type: application/json" \
   -d '{
     "algorithm": "A_STAR",
-    "grid": [[0,0,1],[0,1,0],[0,0,0]],
+    "grid": [[0,1,0],[0,0,0],[1,0,0]],
     "start": [0,0],
     "end": [2,2],
     "allowDiagonal": true
   }'
 ```
 
-## Supported Algorithms
-
-| Algorithm | Optimal | Complete | Time Complexity | Space Complexity |
-|-----------|---------|----------|-----------------|------------------|
-| A* | ✓ | ✓ | O(b^d) | O(b^d) |
-| Dijkstra | ✓ | ✓ | O((V+E)logV) | O(V) |
-| BFS | ✓ | ✓ | O(V+E) | O(V) |
-| DFS | ✗ | ✗ | O(V+E) | O(V) |
-| Greedy | ✗ | ✗ | O(b^d) | O(b^d) |
-
-*Note: Optimality and completeness depend on the specific implementation and heuristic used.*
-
-## Development
-
-### Frontend Development
+#### Compilation manuelle
 ```bash
-cd path-finder
-npm run dev      # Start dev server with HMR
-npm run build    # Build for production
-npm run lint     # Run ESLint
-npm run preview  # Preview production build
+cd backend/src
+
+# Linux/Mac
+g++ -std=c++17 -O2 -o pathfinding main.cpp pathfinding.cpp
+
+# Windows (MinGW)
+g++ -std=c++17 -O2 -o pathfinding.exe main.cpp pathfinding.cpp
 ```
-
-### Backend Development
-See [SETUP.md](SETUP.md) for detailed backend development instructions.
-
-## Contributing
-
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to contribute.
-
-## Performance Notes
-
-- Backend is implemented in C++ for optimal performance
-- Algorithms are computationally efficient even for large grids
-- Frontend uses React for responsive UI updates
-- API communication is optimized for minimal latency
-
-## Troubleshooting
-
-### Backend won't compile
-- Ensure you have a C++ compiler installed (g++, clang, MSVC)
-- On Windows, use Visual Studio or MinGW
-- On Linux/Mac, install via: `sudo apt-get install build-essential` (Linux) or Xcode (Mac)
-
-### Frontend won't start
-- Ensure Node.js is installed: `node --version`
-- Clear `node_modules` and reinstall: `rm -rf node_modules && npm install`
-- Try a different port: `npm run dev -- --port 5174`
-
-### Connection refused to backend
-- Verify backend is running on port 8080
-- Check firewall settings
-- On Windows, allow C++ application through firewall
-
-### No path found
-- Ensure start and end points are placed on non-wall cells
-- Check if the destination is reachable (not surrounded by walls)
-- Try enabling diagonal movement
-
-## License
-
-[Specify your license here - e.g., MIT, GPL, etc.]
-
-## Author
-
-[Your name/username]
-
-## Acknowledgments
-
-- Inspired by educational pathfinding visualizers
-- Algorithms based on standard implementations

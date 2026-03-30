@@ -1,0 +1,72 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+    container_name: pathfinding-backend-prod
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+    restart: always
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    networks:
+      - pathfinding-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 512M
+        reservations:
+          cpus: '1'
+          memory: 256M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  frontend:
+    build:
+      context: ./path-finder
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+    container_name: pathfinding-frontend-prod
+    ports:
+      - "80:5173"  # Port 80 en production
+    environment:
+      - NODE_ENV=production
+      - VITE_API_URL=https://api.yourdomain.com  # À remplacer
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: always
+    networks:
+      - pathfinding-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+networks:
+  pathfinding-network:
+    driver: bridge

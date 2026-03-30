@@ -1,0 +1,28 @@
+# Git
+.git
+.gitignore
+.github
+
+# Build outputs
+*.o
+*.a
+*.so
+.DS_Store
+
+# Documentation
+*.md
+README.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Development
+.env.local
+.env.development
+
+# OS files
+Thumbs.db
