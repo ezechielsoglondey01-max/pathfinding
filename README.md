@@ -1,5 +1,7 @@
 # PathFinding Visualizer
 
+![PathFinding Visualizer Demo](pathfinder.png)
+
 Un outil éducatif complet pour visualiser les algorithmes de recherche de chemin. Explorez en temps réel comment les algorithmes comme A*, Dijkstra, BFS, DFS et Greedy trouvent le chemin optimal sur une grille interactive.
 
 ##  Démarrage rapide (5 minutes)
